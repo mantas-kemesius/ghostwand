@@ -45,5 +45,5 @@ test("the computer's own voice speaks", { skip: process.platform === "linux" && 
   const wav = join(mkdtempSync(join(tmpdir(), "ghostwand-say-")), "a.wav"), say = "Drink water; $(echo no) \"now\"";
   const times = await sayPlainly(say, wav, "en-US", 1), seconds = Number((await probe(wav)).format.duration);
   assert.ok(seconds > 0.5 && seconds < 8, `${seconds}`);
-  const w = await times(seconds); if (process.platform === "win32") assert.equal(w?.length, 6);
+  const w = await times(seconds); if (process.platform === "win32") assert.deepEqual(w?.map((x) => x.text), say.split(" "));
 });
