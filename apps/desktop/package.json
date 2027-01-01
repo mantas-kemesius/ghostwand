@@ -29,7 +29,11 @@
     "typescript": "5.9.3"
   },
   "overrides": {
-    "semver@~7.7.3": "^7.8.6"
+    "semver@~7.7.3": "^7.8.6",
+    "tar@^7": "^8.2.4",
+    "glob@^14": "^15.0.21",
+    "minimatch@^9": "^11.0.33",
+    "minimatch@^10": "^11.0.33"
   },
   "main": "desktop/main.ts",
   "productName": "Ghostwand",
