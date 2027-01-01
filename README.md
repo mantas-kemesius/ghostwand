@@ -19,7 +19,9 @@ Free and open source, for Mac, Windows and Linux. Say what the video should show
 
 ## Get started
 
-You need [Claude Code](https://claude.com/product/claude-code), signed in with your own account, and a Mac with Apple silicon, Windows 10 or 11, or Linux. The first version to download is on its way. Until then, run it from the source, with Node 24 or newer:
+You need [Claude Code](https://claude.com/product/claude-code), signed in with your own account, and a Mac with Apple silicon, Windows 10 or 11, or Linux. Then download Ghostwand from [ghostwand.com](https://ghostwand.com) or from the [releases](https://github.com/mantas-kemesius/ghostwand/releases/latest).
+
+Or run it from the source, with Node 24 or newer:
 
 ```sh
 git clone https://github.com/mantas-kemesius/ghostwand
