@@ -26,7 +26,7 @@ test("opinions reach the designer, can be taken back, and end when the design ch
   mkdirSync(join(store.dir(id), "preview"), { recursive: true }); writeFileSync(join(store.dir(id), "preview/option-1.png"), "x");
   taste.rate(id, "option-1", true); taste.rate(id, "option-2", false, "Too busy");
   const b = taste.brief("acme");
-  assert.match(b, /liked[\s\S]*“Good one”/); assert.match(b, /“Bad one”: Too busy/); assert.match(b, /liked\/.*\.png/);
+  assert.match(b, /liked[\s\S]*“Good one”/); assert.match(b, /“Bad one”: Too busy/); assert.match(b, /liked[\\/].*\.png/);
   assert.equal(store.marks(store.meta(id))["option-2"].why, "Too busy");
   store.setReel(id, doc("Good one", "Better"));
   assert.deepEqual(Object.keys(store.marks(store.meta(id))), ["option-1"]);
@@ -38,7 +38,7 @@ test("opinions reach the designer, can be taken back, and end when the design ch
 test("admired ads are kept apart from product pictures", () => {
   const b = brands.addPicture("acme", "ad.png", Buffer.from("x"), true);
   assert.deepEqual([b.pictures, b.inspiration], [[], ["ad.png"]]);
-  assert.match(taste.brief("acme"), /inspiration\/ad\.png/);
+  assert.match(taste.brief("acme"), /inspiration[\\/]ad\.png/);
   assert.deepEqual(brands.removePicture("acme", "ad.png", true).inspiration, []);
 });
 test("saved drawings are kept under their own name, and only drawings", () => {

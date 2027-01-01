@@ -6,9 +6,12 @@ import { MAC, WINDOWS } from "./system.ts";
 import type { Word } from "../shared/types.ts";
 
 const SILLY = /^(Albert|Bad|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Fred|Good|Grand|Jester|Junior|Organ|Superstar|Ralph|Trinoids|Whisper|Zarvox|Kathy|Rocko|Eddy|Flo|Reed|Sandy|Shelley)/;
-/** Windows tells where in the text it is at which time. What is said arrives in the environment, so nothing in it can become a command. */
+/** Windows tells where in the text it is at which time. What is said arrives in the environment, so nothing in it can become a command.
+ * What goes wrong is written as one plain line: PowerShell's own report is XML, with its progress last. */
 const WINDOWS_SAYS = `
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+try {
 Add-Type -AssemblyName System.Speech
 $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
 try { $s.SelectVoiceByHints('NotSet', 'NotSet', 0, [Globalization.CultureInfo]$env:SAY_LANG) } catch {}
@@ -19,7 +22,8 @@ $s.Speak($env:SAY_TEXT)
 $s.SetOutputToNull()
 Start-Sleep -Milliseconds 200
 Get-Event -SourceIdentifier word -ErrorAction SilentlyContinue | ForEach-Object { 'AT {0} {1}' -f $_.SourceEventArgs.CharacterPosition, [int]$_.SourceEventArgs.AudioPosition.TotalMilliseconds }
-$s.Dispose()`;
+$s.Dispose()
+} catch { [Console]::Error.WriteLine('Error: ' + $_.Exception.Message); exit 1 }`;
 
 /** Joins the times Windows gives (character → ms) with the words as they are written. Nothing when a word is missing. */
 export function wordsAt(say: string, out: string, total: number): Word[] | null {
