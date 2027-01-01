@@ -51,3 +51,8 @@ test("every version with the systems it is finished for", async () => {
 test("anything else is not here", async () => {
   for (const p of ["/", "/api", "/downloads", "/api/update/files/"]) assert.equal((await call(p)).status, 404);
 });
+
+test("a website on another address may read the list of versions", async () => {
+  const r = await server.fetch(new Request("https://x.co/api/releases"), env);
+  assert.equal(r.status, 200); assert.equal(r.headers.get("access-control-allow-origin"), "*");
+});

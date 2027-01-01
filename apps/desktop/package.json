@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "description": "Make short videos by talking to Claude, and watch them change.",
-  "site": "",
+  "site": "https://api.ghostwand.com",
   "scripts": {
     "dev": "node desktop/dev.ts",
     "start": "electron .",

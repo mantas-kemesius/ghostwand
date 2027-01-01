@@ -34,8 +34,12 @@ async function download(asked: string | null, agent: string, env: Env): Promise<
   return redirect((mine && r?.files[mine[1]]) || `https://github.com/${env.REPO}/releases`, asked && r ? "public, s-maxage=300" : "no-store");
 }
 
-/** Every version and the systems it is finished for, newest first: what a website needs for its download button and its list of changes. */
-const all = async (env: Env) => json((await releases(env)).map((r) => ({ version: r.version, date: r.date, url: r.url, notes: r.notes, systems: systemsOf(r) })), 200, SHARED);
+/** Every version and the systems it is finished for, newest first: what a website needs for its download button and its list of changes. Public, so a page on any address may read it. */
+const all = async (env: Env) => {
+  const r = json((await releases(env)).map((r) => ({ version: r.version, date: r.date, url: r.url, notes: r.notes, systems: systemsOf(r) })), 200, SHARED);
+  r.headers.set("Access-Control-Allow-Origin", "*");
+  return r;
+};
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {

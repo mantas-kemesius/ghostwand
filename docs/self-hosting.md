@@ -19,10 +19,10 @@ npx wrangler secret put GITHUB_TOKEN
 | `REPO` | `vars` in `wrangler.jsonc` | The repository whose releases it offers, as `owner/name` |
 | `GITHUB_TOKEN` | A secret | A token that can only read public repositories. Without one GitHub may refuse to answer, because it counts questions per address and many Workers share one |
 
-It answers at `https://ghostwand-server.<you>.workers.dev`. For a domain of your own, fill in `routes` in `wrangler.jsonc`.
+Before you deploy, change `routes` in `wrangler.jsonc`: put your own domain there, or remove the line and it answers at `https://ghostwand-server.<you>.workers.dev`.
 
 On your own computer, `npm run dev` starts it at `http://localhost:8787`. Cloudflare's runtime is open source too ([workerd](https://github.com/cloudflare/workerd)), if you would rather not use their service.
 
 ## The app
 
-Put the address of your server in `site` in `apps/desktop/package.json`, then build it as in [releasing.md](releasing.md). Your copies then ask your server for updates. While `site` is empty, the app never asks anyone.
+Put the address of your server in `site` in `apps/desktop/package.json`, then build it as in [releasing.md](releasing.md). Your copies then ask your server for updates, not ours. While `site` is empty, the app never asks anyone.
