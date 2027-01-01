@@ -9,17 +9,18 @@
 import { packager } from "@electron/packager";
 import type { OfficialArch, OfficialPlatform, Options } from "@electron/packager";
 import { execFileSync } from "node:child_process";
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { makeDmg } from "./dmg.ts";
 import { getFfmpeg } from "./ffmpeg.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), ".."), out = process.env.GHOSTWAND_OUT ?? join(root, "release/share"), env = process.env;
 const [platform = process.platform, arch = process.arch] = process.argv.slice(2);
 const run = (cmd: string, ...args: string[]) => execFileSync(cmd, args, { stdio: ["ignore", "ignore", "inherit"] });
-const { site, description } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")), ID = "com.mantaskemesius.ghostwand";
+const { site, description, version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")), ID = "com.mantaskemesius.ghostwand";
 const stop = (why: string) => { console.error(`Not built: ${why}`); process.exit(1); };
 // A release that nobody can open, or that never hears of the next one, is worse than none.
 if (env.GHOSTWAND_RELEASE && !site) stop('"site" in package.json is empty.');
@@ -52,11 +53,7 @@ async function forMac() {
   rmSync(join(out, "build"), { recursive: true, force: true });
   if (!identity) run("codesign", "--force", "--deep", "--sign", "-", app);
   run("codesign", "--verify", "--deep", "--strict", app);
-  const stage = mkdtempSync(join(tmpdir(), "ghostwand-dmg-"));
-  run("ditto", app, join(stage, "Ghostwand.app"));
-  symlinkSync("/Applications", join(stage, "Applications"));
-  run("hdiutil", "create", "-volname", "Ghostwand", "-srcfolder", stage, "-ov", "-format", "UDZO", dmg);
-  rmSync(stage, { recursive: true, force: true });
+  await makeDmg(app, dmg, version);
   rmSync(zip, { force: true });
   run("ditto", "-c", "-k", "--keepParent", app, zip);
   console.log([app, dmg, zip].join("\n"));
