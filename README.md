@@ -4,7 +4,7 @@
 
 <p align="center">Make short videos by talking to Claude, and watch them change.</p>
 
-<p align="center"><a href="#get-started"><b>Get started</b></a> · <a href="docs/how-it-works.md">How it works</a> · <a href="docs/self-hosting.md">Host it yourself</a> · <a href="CONTRIBUTING.md">Help out</a></p>
+<p align="center"><a href="https://ghostwand.com"><b>ghostwand.com</b></a> · <a href="#get-started">Get started</a> · <a href="docs/how-it-works.md">How it works</a> · <a href="docs/self-hosting.md">Host it yourself</a> · <a href="CONTRIBUTING.md">Help out</a></p>
 
 <p align="center"><img src="docs/demo.webp" alt="Ghostwand at work: someone asks for a robot arm in 3D, Claude builds it piece by piece, checks it and changes it scene by scene, and the finished video plays." width="900"></p>
 
