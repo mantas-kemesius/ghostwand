@@ -1,12 +1,16 @@
-<p align="center"><img src="docs/banner.jpg" alt="Ghostwand. You talk. It draws." width="720"></p>
+<p align="center"><img src="docs/logo.png" alt="" width="96"></p>
 
-<p align="center"><b>Make short videos by talking to Claude, and watch them change.</b><br>Free and open source, for Mac, Windows and Linux.</p>
+<h1 align="center">Ghostwand</h1>
+
+<p align="center">Make short videos by talking to Claude, and watch them change.</p>
 
 <p align="center"><a href="#get-started"><b>Get started</b></a> · <a href="docs/how-it-works.md">How it works</a> · <a href="docs/self-hosting.md">Host it yourself</a> · <a href="CONTRIBUTING.md">Help out</a></p>
 
-<p align="center"><img src="docs/made.gif" alt="Two videos made in Ghostwand: a robot arm that slaps an alarm clock, and a sandwich that starts to grin." height="420"></p>
+<p align="center"><img src="docs/demo.webp" alt="Ghostwand at work: someone asks for a robot arm in 3D, Claude builds it piece by piece, checks it and changes it scene by scene, and the finished video plays." width="900"></p>
 
-Say what the video should show, or paste a link to your website. Ghostwand picks the strongest of several ideas, draws it in 2D or 3D and adds sound. Then you say what to change, and export it for TikTok, Reels and Shorts.
+<p align="center"><sub>A real video being made, shortened and sped up.</sub></p>
+
+Free and open source, for Mac, Windows and Linux. Say what the video should show, or paste a link to your website. Ghostwand picks the strongest of several ideas, draws it in 2D or 3D and adds sound. Then you say what to change, and export it for TikTok, Reels and Shorts.
 
 - **No templates, no stock footage.** Claude draws every picture, movement and sound from scratch.
 - **Point and change.** Click a scene or anything in the picture and say what should be different. Every version is kept.
