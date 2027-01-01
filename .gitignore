@@ -1,0 +1,25 @@
+# Keys and passwords never go in. Only the empty examples do.
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.pfx
+
+node_modules/
+.DS_Store
+*.tsbuildinfo
+
+# apps/desktop
+/apps/desktop/data/
+/apps/desktop/dist/
+/apps/desktop/release/
+/apps/desktop/server/bin/
+
+# apps/server
+/apps/server/dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

@@ -1,0 +1,45 @@
+{
+  "name": "ghostwand",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "description": "Make short videos by talking to Claude, and watch them change.",
+  "site": "",
+  "scripts": {
+    "dev": "node desktop/dev.ts",
+    "start": "electron .",
+    "server": "node server/index.ts",
+    "postinstall": "node desktop/ffmpeg.ts",
+    "test": "node --test test/*.test.ts",
+    "try": "node test/app.ts",
+    "usage": "node server/usage.ts",
+    "package": "node desktop/package.ts",
+    "preversion": "npm run check && npm test",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "electron": "^44.13.3",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3"
+  },
+  "main": "desktop/main.ts",
+  "productName": "Ghostwand",
+  "desktopName": "ghostwand.desktop",
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "electron-updater": "6.8.11",
+    "esbuild": "0.28.1",
+    "lucide-react": "0.477.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "three-bvh-csg": "0.0.19",
+    "three-mesh-bvh": "0.10.1"
+  }
+}

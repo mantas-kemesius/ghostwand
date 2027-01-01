@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ghostwand-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": { "REPO": "mantas-kemesius/ghostwand" }
+  // With a domain: only these addresses come here, the rest of it stays free for a website.
+  // "routes": [
+  //   { "pattern": "example.com/api/*", "zone_name": "example.com" },
+  //   { "pattern": "example.com/download*", "zone_name": "example.com" }
+  // ]
+}

@@ -1,0 +1,52 @@
+name: Test
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults: { run: { working-directory: apps/desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/desktop/package-lock.json }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb dbus-x11 espeak-ng
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+        env: { GHOSTWAND_VOICE: "1" }
+      # From an idea to a finished video in the real app, with a stand-in for Claude.
+      - if: runner.os != 'Linux'
+        run: npm run try
+        env: { GHOSTWAND_SHOTS: "${{ github.workspace }}/shots" }
+      - if: runner.os == 'Linux'
+        run: |
+          node -e 'require("electron")'
+          sudo chown root node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+          xvfb-run -s "-screen 0 1440x900x24" dbus-run-session npm run try
+        env: { GHOSTWAND_SHOTS: "${{ github.workspace }}/shots" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "window-${{ matrix.os }}", path: shots, if-no-files-found: ignore }
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults: { run: { working-directory: apps/server } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/server/package-lock.json }
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build

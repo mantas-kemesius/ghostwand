@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+const root = mkdtempSync(join(tmpdir(), "ghostwand-test-"));
+process.env.GHOSTWAND_DATA = join(root, "data");
+const store = await import("../server/store.ts");
+test("paths cannot leave the data folder", () => assert.throws(() => store.dir("../x")));
+test("a project of clips, from before they were taken out, is left alone, and not listed", () => { mkdirSync(join(root, "data/clips"), { recursive: true }); writeFileSync(join(root, "data/clips/meta.json"), JSON.stringify({ id: "clips", kind: "cut", createdAt: 1, updatedAt: 1 })); assert.ok(!store.list().some((m) => m.id === "clips")); });
+test("a project of the old kind is left alone, and not listed", () => { mkdirSync(join(root, "data/old"), { recursive: true }); writeFileSync(join(root, "data/old/meta.json"), JSON.stringify({ id: "old", kind: "reel", createdAt: 1 })); assert.ok(!store.list().some((m) => m.id === "old")); });

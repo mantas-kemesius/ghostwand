@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for your own computer: git ignores it. On Cloudflare, use `npx wrangler secret put GITHUB_TOKEN`.
+
+# A GitHub token that can only read public repositories. Without one GitHub allows 60 questions an hour per address, and on Cloudflare that address is shared with strangers.
+GITHUB_TOKEN=
