@@ -7,6 +7,7 @@ import type { Word } from "../shared/types.ts";
 
 const SILLY = /^(Albert|Bad|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Fred|Good|Grand|Jester|Junior|Organ|Superstar|Ralph|Trinoids|Whisper|Zarvox|Kathy|Rocko|Eddy|Flo|Reed|Sandy|Shelley)/;
 /** Windows tells where in the text it is at which time. What is said arrives in the environment, so nothing in it can become a command.
+ * It stops listening before the voice is closed, or PowerShell ends with code 5 although all was said.
  * What goes wrong is written as one plain line: PowerShell's own report is XML, with its progress last. */
 const WINDOWS_SAYS = `
 $ErrorActionPreference = 'Stop'
@@ -22,6 +23,7 @@ $s.Speak($env:SAY_TEXT)
 $s.SetOutputToNull()
 Start-Sleep -Milliseconds 200
 Get-Event -SourceIdentifier word -ErrorAction SilentlyContinue | ForEach-Object { 'AT {0} {1}' -f $_.SourceEventArgs.CharacterPosition, [int]$_.SourceEventArgs.AudioPosition.TotalMilliseconds }
+Unregister-Event -SourceIdentifier word
 $s.Dispose()
 } catch { [Console]::Error.WriteLine('Error: ' + $_.Exception.Message); exit 1 }`;
 
