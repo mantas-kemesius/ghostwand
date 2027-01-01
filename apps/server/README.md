@@ -13,3 +13,5 @@ npm install
 npm run dev
 npm run check && npm test && npm run build
 ```
+
+Our own, at `api.ghostwand.com`, is connected to this repository: Cloudflare checks and deploys every push to `main` that changes something in this folder.
